@@ -10,7 +10,7 @@ const RESTAURANT_CONFIG = {
   name: 'THE FOOD HOUSE',
   tagline: 'Fresh Food | Great Taste',
   isOpen: true,
-  whatsappNumber: '919876543210',
+  whatsappNumber: '918080265500',
   currency: '₹',
   storageKeys: {
     cart: 'tfh_cart_v1',

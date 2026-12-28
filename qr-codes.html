@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE FOOD HOUSE — Table QR Codes (1–5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #A60707;
+      --gold: #A7967D;
+      --dark-gold: #8E7A5A;
+      --white: #FFFFFF;
+      --black: #171717;
+      --bg: #FAF8F5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      background: var(--white);
+      border: 1px solid rgba(167, 150, 125, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-title h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      color: var(--black);
+    }
+
+    .toolbar-title p {
+      font-size: 13.5px;
+      color: #5C5852;
+      margin-top: 2px;
+    }
+
+    .url-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+      justify-content: flex-end;
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+
+    .input-wrap label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dark-gold);
+    }
+
+    .input-wrap input {
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid rgba(167, 150, 125, 0.4);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid rgba(167, 150, 125, 0.45);
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .qr-card {
+      background: var(--white);
+      border: 1px solid rgba(167, 150, 125, 0.35);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(23, 23, 23, 0.05);
+      break-inside: avoid;
+    }
+
+    .qr-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .qr-sub {
+      font-size: 11.5px;
+      color: var(--dark-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      padding: 12px;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      background: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .qr-frame img {
+      width: 190px;
+      height: 190px;
+      display: block;
+    }
+
+    .qr-table-pill {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .qr-hint {
+      font-size: 12.5px;
+      color: #5C5852;
+      margin-bottom: 10px;
+    }
+
+    .qr-link {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--primary);
+      word-break: break-all;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .qr-link:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .qr-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .qr-card { box-shadow: none; border: 1.5px solid #A7967D; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="toolbar-title">
+        <h1>Table QR Code Scanners (Tables 1–5)</h1>
+        <p>Enter your deployed website URL (e.g. Netlify URL) and print these table cards.</p>
+      </div>
+      <div class="url-controls">
+        <div class="input-wrap">
+          <label for="baseUrlInput">Menu Website Base URL</label>
+          <input type="url" id="baseUrlInput" placeholder="https://your-site.netlify.app/">
+        </div>
+        <button type="button" class="btn btn-outline" id="updateBtn">Update QRs</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print Cards</button>
+      </div>
+    </div>
+
+    <div class="qr-grid" id="qrGrid"></div>
+  </div>
+
+  <script>
+    const TABLES = [1, 2, 3, 4, 5];
+    const baseUrlInput = document.getElementById('baseUrlInput');
+    const qrGrid = document.getElementById('qrGrid');
+
+    function getDefaultBaseUrl() {
+      if (window.location.protocol.startsWith('http')) {
+        return window.location.href.replace(/qr-codes\.html.*$/i, '');
+      }
+      return 'https://your-site.netlify.app/';
+    }
+
+    function normalizeBaseUrl(url) {
+      const trimmed = url.trim() || getDefaultBaseUrl();
+      return trimmed.replace(/\?.*$/, '');
+    }
+
+    function renderQrCards() {
+      const base = normalizeBaseUrl(baseUrlInput.value);
+      qrGrid.innerHTML = '';
+
+      TABLES.forEach((num) => {
+        const padded = num < 10 ? `0${num}` : String(num);
+        const separator = base.includes('?') ? '&' : '?';
+        const tableUrl = `${base}${separator}table=${num}`;
+        const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=${encodeURIComponent(tableUrl)}`;
+
+        const card = document.createElement('div');
+        card.className = 'qr-card';
+        card.innerHTML = `
+          <div class="qr-brand">THE FOOD HOUSE</div>
+          <div class="qr-sub">Scan for Digital Menu</div>
+          <div class="qr-frame">
+            <img src="${qrImgSrc}" alt="QR Code for Table ${padded}" loading="lazy">
+          </div>
+          <div><span class="qr-table-pill">Table No. ${padded}</span></div>
+          <p class="qr-hint">Point your phone camera to browse & order</p>
+          <a href="${tableUrl}" target="_blank" rel="noopener noreferrer" class="qr-link">${tableUrl}</a>
+        `;
+        qrGrid.appendChild(card);
+      });
+    }
+
+    baseUrlInput.value = getDefaultBaseUrl();
+    renderQrCards();
+
+    document.getElementById('updateBtn').addEventListener('click', renderQrCards);
+    baseUrlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') renderQrCards();
+    });
+  </script>
+</body>
+</html>
